@@ -6,6 +6,9 @@ COPY package.json package-lock.json ./
 RUN npm ci
 
 COPY . .
+ARG PUBLIC_AGENT_API_URL=https://ai.nafis-app.com/api/chat
+ENV PUBLIC_AGENT_API_URL=$PUBLIC_AGENT_API_URL
+ENV ASTRO_TELEMETRY_DISABLED=1
 RUN npm run build
 
 # Stage 2: serve the built files with nginx

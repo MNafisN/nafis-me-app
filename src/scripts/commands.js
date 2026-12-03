@@ -1,7 +1,7 @@
 // Slash commands and the Hermes AI agent client (no DOM manipulation; reads documentElement.lang for locale)
 import { getProfile } from "../data/profile.js";
 
-const AGENT_API_URL = import.meta.env.PUBLIC_AGENT_API_URL || "http://43.173.22.252:8080/api/chat";
+const AGENT_API_URL = import.meta.env.PUBLIC_AGENT_API_URL || "https://ai.nafis-app.com/api/chat";
 const AGENT_MODEL = "hermes-agent";
 const MAX_HISTORY_MESSAGES = 6;
 const AGENT_TIMEOUT_MS = 25000;

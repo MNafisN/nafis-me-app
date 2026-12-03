@@ -10,6 +10,10 @@ const { meta } = getProfile(lang);
 const pageTitle = title ?? meta.title;
 const pageDesc = description ?? meta.description;
 const ogLocale = lang === "en" ? "en_US" : "id_ID";
+const siteOrigin = Astro.site ?? new URL("https://hello.nafis-app.com");
+const idUrl = new URL("/", siteOrigin).href;
+const enUrl = new URL("/en/", siteOrigin).href;
+const canonicalUrl = lang === "en" ? enUrl : idUrl;
 ---
 
 <html lang={lang}>
@@ -21,13 +25,15 @@ const ogLocale = lang === "en" ? "en_US" : "id_ID";
 		<meta name="generator" content={Astro.generator} />
 		<title>{pageTitle}</title>
 		<meta name="description" content={pageDesc} />
+		<link rel="canonical" href={canonicalUrl} />
 		<meta property="og:type" content="website" />
 		<meta property="og:title" content={pageTitle} />
 		<meta property="og:description" content={pageDesc} />
+		<meta property="og:url" content={canonicalUrl} />
 		<meta property="og:locale" content={ogLocale} />
-		<link rel="alternate" hreflang="id" href="/" />
-		<link rel="alternate" hreflang="en" href="/en/" />
-		<link rel="alternate" hreflang="x-default" href="/" />
+		<link rel="alternate" hreflang="id" href={idUrl} />
+		<link rel="alternate" hreflang="en" href={enUrl} />
+		<link rel="alternate" hreflang="x-default" href={idUrl} />
 		<!-- Restore the maximized terminal before the first paint, so the page doesn't jump -->
 		<script is:inline>
 			try {

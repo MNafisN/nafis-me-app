@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /files/
+
+Sitemap: https://hello.nafis-app.com/sitemap.xml

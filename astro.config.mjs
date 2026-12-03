@@ -3,6 +3,7 @@ import { defineConfig, fontProviders } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
+    site: "https://hello.nafis-app.com",
     i18n: {
         defaultLocale: "id",
         locales: ["id", "en"],

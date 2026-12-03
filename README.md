@@ -1,38 +1,33 @@
 # nafis-me-app
 
-My personal site. 
+Source code for my personal website and interactive terminal portfolio, live at **[hello.nafis-app.com](https://hello.nafis-app.com)**.
 
-## The look
+## Design & Interface
 
-Arcade-flavoured neo-brutalism: thin dark outlines, hard offset shadows with no blur, flat colors and a monospace body font.
+Built as an arcade-flavoured neo-brutalist terminal shell (light theme): thin dark outlines, hard offset shadows with no blur, flat colors, centered portfolio views (`Home`, `Projects`, `CV`), and multi-tab `Terminal` sessions with slash commands and live AI chat.
 
-- Body text: IBM Plex Mono
-- Headings and buttons: Comfortaa
-- Palette: ink teal, cream background, arcade yellow, cornflower blue
+- **Body typography:** IBM Plex Mono
+- **Display & controls:** Comfortaa
+- **Palette:** Ink teal, cream background, arcade yellow, cornflower blue
+- **Languages:** Bahasa Indonesia (`/`) and English (`/en/`)
 
-## Stack
+## Tech Stack
 
-- [Astro](https://astro.build) (static output)
-- Plain CSS with custom properties, no CSS framework
-- Fonts through Astro's Fonts API, served from the site itself
+- **[Astro](https://astro.build)** — static site generation and self-hosted fonts
+- **Vanilla CSS & JS** — custom properties, zero UI framework overhead
+- **Hermes AI Agent** — powers the interactive terminal chat session
+- **Docker & Nginx** — containerized static delivery via GitHub Actions CI/CD
 
-## Run it locally
-
-You need Node 22.12 or newer.
-
-```sh
-npm install
-npm run dev      # http://localhost:4321
-npm run build    # static site in ./dist
-```
-
-## Project layout
+## Repository Structure
 
 ```text
 src/
-├── components/   small reusable pieces (Button, Tag, Card)
-├── layouts/      Base.astro, the page frame shared by every page
-├── pages/        one file per route
-└── styles/       tokens.css (variables) and global.css (base styles)
-public/           favicons and other static files
+├── components/   Terminal shell, tab manager, Home/Projects/CV views, and UI primitives
+├── data/         Bilingual (ID/EN) portfolio content and terminal strings
+├── layouts/      Base document frame, fonts, and SEO/Open Graph metadata
+├── pages/        Locale entry routes (/ and /en/)
+├── scripts/      Slash-command runner, terminal renderer, and AI chat client
+└── styles/       Design tokens and global styles
+public/           Favicons, robots.txt, and sitemap.xml
 ```
+
