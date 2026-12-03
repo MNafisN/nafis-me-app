@@ -4,7 +4,7 @@ import { getProfile } from "../data/profile.js";
 const AGENT_API_URL = import.meta.env.PUBLIC_AGENT_API_URL || "https://ai.nafis-app.com/api/chat";
 const AGENT_MODEL = "hermes-agent";
 const MAX_HISTORY_MESSAGES = 6;
-const AGENT_TIMEOUT_MS = 25000;
+const AGENT_TIMEOUT_MS = 75000;
 
 const BASE_COMMANDS = [
     { name: "help", args: "" },
